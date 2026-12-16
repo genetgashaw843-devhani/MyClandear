@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ethiopian Calendar | Genet Gashaw</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-calendar-days"></i>
+            <h2>Ethiopian Calendar</h2>
+        </div>
+
+        <div class="profile">
+            <div class="profile-image">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <h3>Genet Gashaw</h3>
+            <p>ID: 01342</p>
+            <span class="status">Active User</span>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <a href="#dashboard" class="nav-link active">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+
+            <a href="#calendar" class="nav-link">
+                <i class="fa-solid fa-calendar"></i>
+                My Calendar
+            </a>
+
+            <a href="#converter" class="nav-link">
+                <i class="fa-solid fa-arrows-left-right"></i>
+                Date Converter
+            </a>
+
+            <a href="#holidays" class="nav-link">
+                <i class="fa-solid fa-star"></i>
+                Holidays
+            </a>
+
+            <a href="#tasks" class="nav-link">
+                <i class="fa-solid fa-list-check"></i>
+                My Tasks
+            </a>
+
+            <a href="#search" class="nav-link">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search & Filter
+            </a>
+
+            <p class="menu-title">PERSONAL</p>
+
+            <a href="#profile" class="nav-link">
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+
+            <a href="#settings" class="nav-link">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>🇪🇹 Made for Ethiopia</p>
+            <small>Version 1.0</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            
+
+            <div class="header-right">
+
+                <select id="languageSelect">
+                    <option value="en">English</option>
+                    <option value="am">አማርኛ</option>
+                    <option value="aa">Afar</option>
+                    <option value="om">Afaan Oromoo</option>
+                    <option value="so">Somali</option>
+                    <option value="ar">العربية</option>
+                </select>
+
+                
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div class="welcome-text">
+                <span class="welcome-label">
+                    ETHIOPIAN CALENDAR & SMART PLANNER
+                </span>
+
+                <h1>Welcome, Genet Gashaw! 👋</h1>
+
+                <p>
+                    Organize your days, manage your tasks and
+                    explore the Ethiopian and Gregorian calendars
+                    in one place.
+                </p>
+
+                <button class="primary-btn" id="goCalendar">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    Explore Calendar
+                </button>
+            </div>
+
+            <div class="welcome-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+        </section>
+
+
+        <!-- DATE INFORMATION -->
+        <section class="date-cards">
+
+            <div class="date-card ethiopian-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+
+                <div>
+                    <p>Ethiopian Date</p>
+                    <h2 id="ethiopianDate">Loading...</h2>
+                    <span>የኢትዮጵያ ቀን</span>
+                </div>
+
+            </div>
+
+
+            <div class="date-card gregorian-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-calendar"></i>
+                </div>
+
+                <div>
+                    <p>Gregorian Date</p>
+                    <h2 id="gregorianDate">Loading...</h2>
+                    <span>International Calendar</span>
+                </div>
+
+            </div>
+
+
+            <div class="date-card tasks-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <div>
+                    <p>My Tasks</p>
+                    <h2 id="taskCount">0</h2>
+                    <span>Tasks available</span>
+                </div>
+
+            </div>
+
+
+            <div class="date-card events-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+                <div>
+                    <p>Upcoming Events</p>
+                    <h2 id="eventCount">0</h2>
+                    <span>Important events</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALENDAR SECTION -->
+        <section class="content-section" id="calendar">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>My Calendar</h2>
+                    <p>View and manage your calendar.</p>
+                </div>
+
+                <div class="calendar-controls">
+
+                    <select id="calendarType">
+                        <option value="ethiopian">
+                            Ethiopian Calendar
+                        </option>
+
+                        <option value="gregorian">
+                            Gregorian Calendar
+                        </option>
+                    </select>
+
+                    <select id="calendarView">
+                        <option value="month">Monthly View</option>
+                        <option value="week">Weekly View</option>
+                        <option value="day">Daily View</option>
+                        <option value="year">Yearly View</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="calendar-box">
+
+                <div class="calendar-top">
+
+                    <button id="prevMonth" aria-label="Previous">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <h2 id="calendarTitle">Calendar</h2>
+
+                    <button id="nextMonth" aria-label="Next">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <button class="today-btn" id="todayBtn">
+                        Today
+                    </button>
+
+                </div>
+
+
+                <div class="calendar-grid" id="calendarGrid">
+
+                    <!-- JavaScript creates calendar days here -->
+
+                </div>
+
+
+                <div class="calendar-legend">
+
+                    <span><i class="legend-green"></i> Holiday</span>
+
+                    <span><i class="legend-yellow"></i> Events</span>
+
+                    <span><i class="legend-red"></i> Important</span>
+
+                    <span><i class="legend-blue"></i> Tasks</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASKS SECTION -->
+        <section class="content-section" id="tasks">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>My To-Do List</h2>
+                    <p>Organize your daily activities.</p>
+                </div>
+
+                <button class="primary-btn" id="addTaskBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Task
+                </button>
+
+            </div>
+
+
+            <div class="task-tools">
+
+                <input
+                    type="search"
+                    id="taskSearch"
+                    placeholder="Search your tasks..."
+                >
+
+                <select id="taskFilter">
+                    <option value="all">All Tasks</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                    <option value="high">High Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="low">Low Priority</option>
+                </select>
+
+            </div>
+
+
+            <div class="task-list" id="taskList">
+
+                <!-- JavaScript displays tasks here -->
+
+                <div class="empty-message">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <p>No tasks available. Add your first task!</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATE CONVERTER -->
+        <section class="content-section" id="converter">
+
+            <div class="section-header">
+                <div>
+                    <h2>Date Converter</h2>
+                    <p>Convert between Ethiopian and Gregorian dates.</p>
+                </div>
+            </div>
+
+            <div class="converter-box">
+
+                <div class="converter-field">
+
+                    <label for="conversionType">
+                        Conversion Direction
+                    </label>
+
+                    <select id="conversionType">
+                        <option value="ethiopian">
+                            Ethiopian to Gregorian
+                        </option>
+
+                        <option value="gregorian">
+                            Gregorian to Ethiopian
+                        </option>
+                    </select>
+
+                </div>
+
+
+                <div class="converter-field">
+
+                    <label for="conversionDate">
+                        Select Date
+                    </label>
+
+                    <input type="date" id="conversionDate">
+
+                </div>
+
+
+                <button class="primary-btn" id="convertBtn">
+                    Convert Date
+                </button>
+
+
+                <div class="conversion-result" id="conversionResult">
+                    Your converted date will appear here.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOLIDAYS -->
+        <section class="content-section" id="holidays">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Ethiopian Holidays</h2>
+                    <p>Discover important national and religious holidays.</p>
+                </div>
+
+            </div>
+
+            <div class="holiday-list" id="holidayList">
+
+                <!-- JavaScript displays holidays here -->
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH SECTION -->
+        <section class="content-section" id="search">
+
+            <div class="section-header">
+                <div>
+                    <h2>Search & Filter</h2>
+                    <p>Find your events, tasks and holidays.</p>
+                </div>
+            </div>
+
+            <div class="search-box">
+
+                <input
+                    type="search"
+                    id="globalSearch"
+                    placeholder="Search tasks, events or holidays..."
+                >
+
+                <button id="globalSearchBtn" class="primary-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </button>
+
+            </div>
+
+            <div id="searchResults"></div>
+
+        </section>
+
+
+        <!-- PROFILE SECTION -->
+        <section class="content-section" id="profile">
+
+            <div class="section-header">
+                <div>
+                    <h2>My Profile</h2>
+                    <p>Your personal information.</p>
+                </div>
+            </div>
+
+            <div class="profile-card">
+
+                <div class="profile-image large">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="profile-details">
+
+                    <h2>Genet Gashaw</h2>
+
+                    <p><strong>User ID:</strong> 01342</p>
+
+                    <p><strong>Country:</strong> Ethiopia</p>
+
+                    <p><strong>Calendar:</strong> Ethiopian & Gregorian</p>
+
+                    <p><strong>Preferred Theme:</strong> Ethiopian Flag</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+        <section class="content-section" id="settings">
+
+            <div class="section-header">
+                <div>
+                    <h2>Settings</h2>
+                    <p>Manage your calendar preferences.</p>
+                </div>
+            </div>
+
+            <div class="settings-box">
+
+                <label for="settingsLanguage">
+                    Application Language
+                </label>
+
+                <select id="settingsLanguage">
+                    <option value="en">English</option>
+                    <option value="am">አማርኛ</option>
+                    <option value="aa">Afar</option>
+                    <option value="om">Afaan Oromoo</option>
+                    <option value="so">Somali</option>
+                    <option value="ar">العربية</option>
+                </select>
+
+                <p>
+                    More settings will be available in future versions.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <div class="flag-line">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <p>
+                © 2026 Ethiopian Calendar & Smart Planner.
+                Developed for Genet Gashaw.
+            </p>
+
+            <small>🇪🇹 Made with love in Ethiopia</small>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
